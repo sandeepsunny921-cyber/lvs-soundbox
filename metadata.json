@@ -1,0 +1,6 @@
+{
+  "name": "LVS Soundbox",
+  "description": "A mobile-friendly UPI payment soundbox and tracker with voice alerts, dynamic QR code generator, and transaction logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

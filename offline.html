@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LVS Soundbox - Offline</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRious Offline QR Code Generator -->
+    <script src="https://unpkg.com/qrious@4.0.2/dist/qrious.min.js"></script>
+    <!-- Tailwind CSS (Vite serves compiled output) -->
+    <link rel="stylesheet" href="/src/index.css" />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .premium-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.03), 0 2px 6px -2px rgba(0, 0, 0, 0.02);
+      }
+      .dark .premium-card {
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(51, 65, 85, 0.5);
+        box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900 transition-colors duration-300 flex flex-col min-h-screen dark:bg-slate-950 dark:text-slate-100">
+    
+    <!-- Top Offline Banner Header -->
+    <header class="sticky top-0 z-40 w-full bg-amber-500 text-slate-950 py-2.5 px-4 text-center font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+      <i data-lucide="wifi-off" class="h-4 w-4"></i>
+      <span>No Internet Connection — Operating in Local Offline Mode</span>
+    </header>
+
+    <!-- App Header -->
+    <header class="w-full px-4 py-3.5 border-b border-slate-100 dark:border-slate-900 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+      <div class="mx-auto flex max-w-lg items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+            <i data-lucide="volume-2" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <h1 class="text-sm font-black tracking-tight flex items-center gap-1.5">
+              LVS Soundbox
+              <span class="text-[9px] font-extrabold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400 px-1.5 py-0.5 rounded-md uppercase">Offline</span>
+            </h1>
+            <p id="shop-name-display" class="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">LVS Store</p>
+          </div>
+        </div>
+        <button onclick="window.location.reload()" class="rounded-full bg-blue-50 dark:bg-blue-950/40 p-2 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/30 hover:bg-blue-100 transition" title="Try Reconnecting">
+          <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Section -->
+    <main class="flex-1 overflow-y-auto px-4 pb-24 pt-4">
+      <div class="mx-auto max-w-lg space-y-4">
+        
+        <!-- Offline Warning Card -->
+        <div class="premium-card rounded-2xl p-5 border-l-4 border-amber-500 bg-amber-50/20 dark:bg-amber-950/10 space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="h-9 w-9 rounded-xl bg-amber-100 dark:bg-amber-950 flex items-center justify-center shrink-0">
+              <i data-lucide="cloud-off" class="h-5 w-5 text-amber-600 dark:text-amber-400"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-black text-slate-800 dark:text-white">Local Access Secured</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                You are offline, but you can still check past payments, scan the UPI QR code, or view settings using local hardware-persistent storage.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 1: HISTORY ================= -->
+        <section id="section-history" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1">
+              <i data-lucide="history" class="h-3.5 w-3.5"></i> Offline Payment Ledger
+            </h2>
+            <span id="tx-count-badge" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold px-2 py-0.5 rounded-full">0 txn</span>
+          </div>
+          
+          <div id="payment-list-container" class="space-y-2.5">
+            <!-- Dynamic items go here -->
+            <div class="text-center py-8 text-slate-400 text-xs">
+              <i data-lucide="inbox" class="h-8 w-8 mx-auto mb-2 opacity-50"></i>
+              No offline transactions cached yet.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 2: QR CODE (HIDDEN BY DEFAULT) ================= -->
+        <section id="section-qr" class="hidden space-y-4">
+          <div class="premium-card rounded-3xl p-6 border border-slate-100 dark:border-slate-900 bg-white dark:bg-slate-900 text-center space-y-4 shadow-xl">
+            <span class="inline-flex items-center gap-1 rounded-full bg-blue-50 dark:bg-blue-950/40 px-3 py-1 text-[10px] font-black text-blue-700 dark:text-blue-400 border border-blue-100/50 uppercase tracking-widest">
+              ● SCAN & PAY OFFLINE
+            </span>
+            
+            <div class="mx-auto flex h-60 w-60 items-center justify-center bg-white shadow-md rounded-2xl p-4 border border-slate-100">
+              <canvas id="offline-qr" class="h-52 w-52"></canvas>
+            </div>
+            
+            <div class="space-y-1">
+              <h3 id="qr-shop-title" class="text-base font-black tracking-tight text-slate-800 dark:text-white">LVS Store</h3>
+              <div id="qr-vpa-display" class="inline-flex items-center gap-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                lvs@ybl
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 3: SETTINGS (HIDDEN BY DEFAULT) ================= -->
+        <section id="section-settings" class="hidden space-y-4">
+          <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest">
+            Merchant Identity
+          </h2>
+          
+          <div class="premium-card rounded-2xl p-4 space-y-4 bg-white dark:bg-slate-900">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800/80 pb-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="store" class="h-4 w-4 text-blue-500"></i>
+                <span class="text-xs font-bold text-slate-500">Shop Name</span>
+              </div>
+              <span id="sett-shop" class="text-xs font-black text-slate-800 dark:text-white">LVS Enterprise Store</span>
+            </div>
+
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800/80 pb-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="user" class="h-4 w-4 text-emerald-500"></i>
+                <span class="text-xs font-bold text-slate-500">Business Owner</span>
+              </div>
+              <span id="sett-owner" class="text-xs font-black text-slate-800 dark:text-white">Sandeep Sunny</span>
+            </div>
+
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800/80 pb-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="phone" class="h-4 w-4 text-purple-500"></i>
+                <span class="text-xs font-bold text-slate-500">Mobile Number</span>
+              </div>
+              <span id="sett-mobile" class="text-xs font-black text-slate-800 dark:text-white">+91 98765 43210</span>
+            </div>
+
+            <div class="flex justify-between items-center pb-1">
+              <div class="flex items-center gap-2">
+                <i data-lucide="credit-card" class="h-4 w-4 text-pink-500"></i>
+                <span class="text-xs font-bold text-slate-500">Primary VPA ID</span>
+              </div>
+              <span id="sett-vpa" class="text-xs font-mono font-black text-blue-600 dark:text-blue-400">lvs@ybl</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar (Material Design 3 Style) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200/80 bg-white/95 px-4 py-2 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/95 shadow-lg">
+      <div class="mx-auto flex max-w-lg justify-around">
+        
+        <!-- Tab 1 Trigger -->
+        <button id="nav-btn-history" onclick="switchOfflineTab('history')" class="group flex flex-col items-center gap-1 border-0 bg-transparent py-1 px-3 cursor-pointer text-blue-600 dark:text-blue-400">
+          <div class="flex h-6 w-12 items-center justify-center rounded-full bg-blue-100/80 dark:bg-blue-950/40 transition group-active:scale-95">
+            <i data-lucide="history" class="h-5 w-5"></i>
+          </div>
+          <span class="text-[9px] font-black tracking-tight uppercase">Ledger</span>
+        </button>
+
+        <!-- Tab 2 Trigger -->
+        <button id="nav-btn-qr" onclick="switchOfflineTab('qr')" class="group flex flex-col items-center gap-1 border-0 bg-transparent py-1 px-3 cursor-pointer text-slate-400 dark:text-slate-500 hover:text-slate-600">
+          <div class="flex h-6 w-12 items-center justify-center rounded-full bg-transparent transition group-active:scale-95">
+            <i data-lucide="qr-code" class="h-5 w-5"></i>
+          </div>
+          <span class="text-[9px] font-bold tracking-tight uppercase">QR Code</span>
+        </button>
+
+        <!-- Tab 3 Trigger -->
+        <button id="nav-btn-settings" onclick="switchOfflineTab('settings')" class="group flex flex-col items-center gap-1 border-0 bg-transparent py-1 px-3 cursor-pointer text-slate-400 dark:text-slate-500 hover:text-slate-600">
+          <div class="flex h-6 w-12 items-center justify-center rounded-full bg-transparent transition group-active:scale-95">
+            <i data-lucide="settings" class="h-5 w-5"></i>
+          </div>
+          <span class="text-[9px] font-bold tracking-tight uppercase">Identity</span>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- IndexedDB Offline Retrieval Script -->
+    <script>
+      const DB_NAME = "LVSSoundboxDB";
+      const STORE_NAME = "SoundboxState";
+      let localState = null;
+
+      function initOfflineDB() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          const request = window.indexedDB.open(DB_NAME, 1);
+          request.onsuccess = (e) => resolve(e.target.result);
+          request.onerror = () => resolve(null);
+        });
+      }
+
+      function loadStateFromOfflineDB(db) {
+        return new Promise((resolve) => {
+          if (!db) {
+            // fallback
+            const saved = localStorage.getItem("LVS_SOUNDBOX_STATE_V2");
+            if (saved) {
+              try { resolve(JSON.parse(saved)); } catch (e) { resolve(null); }
+            } else {
+              resolve(null);
+            }
+            return;
+          }
+          try {
+            const transaction = db.transaction([STORE_NAME], "readonly");
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.get("current_state");
+            request.onsuccess = (e) => resolve(e.target.result || null);
+            request.onerror = () => resolve(null);
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function bootOfflineApp() {
+        const db = await initOfflineDB();
+        localState = await loadStateFromOfflineDB(db);
+
+        if (!localState) {
+          console.warn("No offline state found in IndexedDB / LocalStorage.");
+          return;
+        }
+
+        // Apply dark mode from saved settings
+        if (localState.darkMode) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+
+        // Apply shop and owner names
+        const shopDisplay = document.getElementById("shop-name-display");
+        if (shopDisplay) shopDisplay.textContent = localState.shopName || "LVS Store";
+
+        // Fill settings tab
+        document.getElementById("sett-shop").textContent = localState.shopName || "LVS Store";
+        document.getElementById("sett-owner").textContent = localState.ownerName || "Sandeep Sunny";
+        document.getElementById("sett-mobile").textContent = localState.mobileNumber || "+91 98765 43210";
+        document.getElementById("sett-vpa").textContent = localState.upiId || "lvs@ybl";
+
+        // Setup QR code static link
+        document.getElementById("qr-shop-title").textContent = localState.shopName || "LVS Store";
+        document.getElementById("qr-vpa-display").textContent = localState.upiId || "lvs@ybl";
+
+        // Generate dynamic QR code using QRious canvas
+        const upiUri = `upi://pay?pa=${localState.upiId || 'lvs@ybl'}&pn=${encodeURIComponent(localState.shopName || 'LVS Store')}&cu=INR&tn=LVS-Offline`;
+        try {
+          new QRious({
+            element: document.getElementById("offline-qr"),
+            value: upiUri,
+            size: 220,
+            level: 'H'
+          });
+        } catch (e) {
+          console.error("Failed to generate offline QR code:", e);
+        }
+
+        // Build past payments ledger
+        renderOfflinePayments();
+      }
+
+      function renderOfflinePayments() {
+        const container = document.getElementById("payment-list-container");
+        const badge = document.getElementById("tx-count-badge");
+        if (!container) return;
+
+        const payments = localState.payments || [];
+        badge.textContent = `${payments.length} txn`;
+
+        if (payments.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-8 text-slate-400 text-xs">
+              <i data-lucide="inbox" class="h-8 w-8 mx-auto mb-2 opacity-50"></i>
+              No offline transactions cached.
+            </div>
+          `;
+          if (window.lucide) window.lucide.createIcons();
+          return;
+        }
+
+        container.innerHTML = "";
+        payments.forEach((tx) => {
+          let appColor = "bg-blue-50 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400";
+          if (tx.app === "PhonePe") appColor = "bg-purple-50 text-purple-700 dark:bg-purple-950/20 dark:text-purple-400";
+          else if (tx.app === "Paytm") appColor = "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/20 dark:text-cyan-400";
+          else if (tx.app === "BHIM") appColor = "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-400";
+
+          const txTime = new Date(tx.timestamp);
+          const timeStr = txTime.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+          const row = document.createElement("div");
+          row.className = "premium-card rounded-2xl p-3.5 flex items-center justify-between border border-slate-100 dark:border-slate-800/60";
+          row.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i data-lucide="check-circle" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-black text-slate-800 dark:text-white">${tx.customer}</h4>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="text-[9px] font-bold text-slate-400">${timeStr}</span>
+                  <span class="text-[8px] border px-1.5 py-0.2 rounded font-black tracking-wider ${appColor}">${tx.app.toUpperCase()}</span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-black font-mono text-emerald-600 dark:text-emerald-400">+₹${tx.amount.toFixed(2)}</span>
+              <p class="text-[8px] font-mono font-semibold text-slate-400 mt-0.5">${tx.refNo}</p>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function switchOfflineTab(tabId) {
+        const sections = ["history", "qr", "settings"];
+        sections.forEach((sec) => {
+          const sectionEl = document.getElementById(`section-${sec}`);
+          const navBtn = document.getElementById(`nav-btn-${sec}`);
+          
+          if (sec === tabId) {
+            sectionEl.classList.remove("hidden");
+            navBtn.classList.remove("text-slate-400", "dark:text-slate-500", "hover:text-slate-600");
+            navBtn.classList.add("text-blue-600", "dark:text-blue-400");
+            navBtn.querySelector("div").classList.add("bg-blue-100/80", "dark:bg-blue-950/40");
+          } else {
+            sectionEl.classList.add("hidden");
+            navBtn.classList.remove("text-blue-600", "dark:text-blue-400");
+            navBtn.classList.add("text-slate-400", "dark:text-slate-500", "hover:text-slate-600");
+            navBtn.querySelector("div").classList.remove("bg-blue-100/80", "dark:bg-blue-950/40");
+          }
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        bootOfflineApp();
+        if (window.lucide) window.lucide.createIcons();
+      });
+    </script>
+  </body>
+</html>

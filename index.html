@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en" class="h-full bg-slate-50 text-slate-900">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>LVS Soundbox - Enterprise UPI Terminal</title>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Stylesheet link -->
+    <link rel="stylesheet" href="/src/index.css" />
+    <!-- Manifest for PWA support -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/192/000000/speaker.png" />
+    <meta name="theme-color" content="#2563eb" />
+    <script src="/install.js" defer></script>
+  </head>
+  <body class="flex h-full flex-col font-sans antialiased overflow-hidden select-none transition-colors duration-300">
+    
+    <!-- ================= PREMIUM SKELETON LOADING OVERLAY ================= -->
+    <div id="app-loading-overlay" class="fixed inset-0 z-50 flex flex-col bg-slate-50 dark:bg-slate-950 p-6 transition-all duration-500 ease-out">
+      <div class="mx-auto w-full max-w-lg flex flex-col h-full justify-between">
+        
+        <!-- Fake Header Shimmer -->
+        <div class="flex items-center justify-between py-4 border-b border-slate-100 dark:border-slate-900">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+            <div class="space-y-2">
+              <div class="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-md animate-pulse"></div>
+              <div class="h-2.5 w-16 bg-slate-150 dark:bg-slate-900 rounded-md animate-pulse"></div>
+            </div>
+          </div>
+          <div class="h-6 w-16 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse"></div>
+        </div>
+
+        <!-- Shimmering Content -->
+        <div class="flex-1 py-6 space-y-6">
+          <!-- Big Premium Hero Shimmer -->
+          <div class="h-48 rounded-3xl bg-slate-200 dark:bg-slate-800 animate-pulse relative overflow-hidden flex flex-col justify-between p-6">
+            <div class="space-y-2">
+              <div class="h-3 w-28 bg-white/10 rounded animate-pulse"></div>
+              <div class="h-8 w-48 bg-white/10 rounded animate-pulse"></div>
+            </div>
+            <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+              <div class="h-full w-1/3 bg-white/20 rounded-full animate-pulse"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="h-10 bg-white/5 rounded-xl animate-pulse"></div>
+              <div class="h-10 bg-white/5 rounded-xl animate-pulse"></div>
+              <div class="h-10 bg-white/5 rounded-xl animate-pulse"></div>
+            </div>
+          </div>
+
+          <!-- Section title shimmer -->
+          <div class="h-4 w-24 bg-slate-200 dark:bg-slate-800 rounded-md animate-pulse"></div>
+
+          <!-- Recent transaction card shimmers -->
+          <div class="space-y-3">
+            <div class="h-16 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse flex items-center justify-between p-4">
+              <div class="flex items-center gap-3 w-2/3">
+                <div class="h-9 w-9 rounded-xl bg-slate-150 dark:bg-slate-900 animate-pulse"></div>
+                <div class="space-y-2 flex-1">
+                  <div class="h-3 w-1/2 bg-slate-150 dark:bg-slate-900 rounded animate-pulse"></div>
+                  <div class="h-2 w-1/3 bg-slate-150 dark:bg-slate-900 rounded animate-pulse"></div>
+                </div>
+              </div>
+              <div class="h-4 w-12 bg-slate-150 dark:bg-slate-900 rounded-md animate-pulse"></div>
+            </div>
+
+            <div class="h-16 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse flex items-center justify-between p-4">
+              <div class="flex items-center gap-3 w-2/3">
+                <div class="h-9 w-9 rounded-xl bg-slate-150 dark:bg-slate-900 animate-pulse"></div>
+                <div class="space-y-2 flex-1">
+                  <div class="h-3 w-1/2 bg-slate-150 dark:bg-slate-900 rounded animate-pulse"></div>
+                  <div class="h-2 w-1/3 bg-slate-150 dark:bg-slate-900 rounded animate-pulse"></div>
+                </div>
+              </div>
+              <div class="h-4 w-12 bg-slate-150 dark:bg-slate-900 rounded-md animate-pulse"></div>
+            </div>
+
+            <div class="h-16 rounded-2xl bg-slate-200 dark:bg-slate-800 animate-pulse flex items-center justify-between p-4">
+              <div class="flex items-center gap-3 w-2/3">
+                <div class="h-9 w-9 rounded-xl bg-slate-150 dark:bg-slate-900 animate-pulse"></div>
+                <div class="space-y-2 flex-1">
+                  <div class="h-3 w-1/2 bg-slate-150 dark:bg-slate-900 rounded animate-pulse"></div>
+                  <div class="h-2 w-1/3 bg-slate-150 dark:bg-slate-900 rounded animate-pulse"></div>
+                </div>
+              </div>
+              <div class="h-4 w-12 bg-slate-150 dark:bg-slate-900 rounded-md animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Tab Bar Shimmer -->
+        <div class="flex justify-around items-center py-4 border-t border-slate-100 dark:border-slate-900">
+          <div class="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse"></div>
+          <div class="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse"></div>
+          <div class="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse"></div>
+          <div class="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse"></div>
+        </div>
+
+      </div>
+    </div>
+    
+    <!-- Top Premium Glass Header -->
+    <header class="glass-header sticky top-0 z-40 w-full px-4 py-3.5 transition-colors duration-300">
+      <div class="mx-auto flex max-w-lg items-center justify-between">
+        <!-- Brand logo double tap unlocks hidden Developer mode -->
+        <div class="flex items-center gap-2.5 cursor-pointer select-none" id="brand-logo-trigger">
+          <div class="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-500/25">
+            <i data-lucide="volume-2" class="h-5 w-5" id="header-speaker-icon"></i>
+            <!-- Double-click hint beacon -->
+            <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 border-2 border-white dark:border-slate-800 animate-ping"></span>
+          </div>
+          <div>
+            <h1 class="text-base font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+              LVS Soundbox
+              <span class="text-[9px] font-extrabold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 px-1.5 py-0.5 rounded-md uppercase tracking-wider">v2.5</span>
+            </h1>
+            <p id="live-time" class="font-mono text-[10px] text-slate-500 dark:text-slate-400 font-medium">--:--:--</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Active Status Badge -->
+          <div class="flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-[10px] font-black text-emerald-700 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/30 shadow-sm">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+            </span>
+            ONLINE
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- App Main Scrollable Container -->
+    <main class="flex-1 overflow-y-auto px-4 pb-24 pt-4">
+      <div class="mx-auto max-w-lg">
+
+        <!-- ================= TAB 1: HOME DASHBOARD ================= -->
+        <section id="section-home" class="space-y-4">
+          
+          <!-- Shop branding banner -->
+          <div onclick="navigateTo('profile')" class="premium-card rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+            <div class="flex items-center gap-3">
+              <div class="h-12 w-12 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-100 dark:border-blue-900/30 overflow-hidden shrink-0">
+                <img id="home-shop-logo" class="h-full w-full object-cover hidden" />
+                <i id="home-shop-logo-placeholder" data-lucide="store" class="h-6 w-6"></i>
+              </div>
+              <div>
+                <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[9px] font-extrabold text-emerald-700 dark:text-emerald-400">
+                  <i data-lucide="shield-check" class="h-3 w-3"></i> LICENSED TERMINAL
+                </span>
+                <h2 id="home-shop-name" class="text-lg font-black text-slate-800 dark:text-white tracking-tight">LVS Store</h2>
+                <p id="home-owner-name" class="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Owner: Sandeep Sunny</p>
+              </div>
+            </div>
+            <button onclick="event.stopPropagation(); navigateTo('profile')" class="rounded-xl p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <i data-lucide="chevron-right" class="h-5 w-5 text-slate-400"></i>
+            </button>
+          </div>
+
+          <!-- App Install Banner (PWA) -->
+          <div id="pwa-install-banner" class="hidden premium-card rounded-2xl p-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex-row items-center justify-between shadow-md gap-3">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                <i data-lucide="download" class="h-5 w-5 text-white animate-bounce"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-black tracking-tight">Install LVS Soundbox</h3>
+                <p class="text-[9px] text-blue-100 font-medium leading-tight">Add to home screen for instant alerts & offline mode!</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="dismissInstallBanner()" class="rounded-lg p-1.5 hover:bg-white/10 transition text-white/80 hover:text-white" title="Dismiss">
+                <i data-lucide="x" class="h-4 w-4"></i>
+              </button>
+              <button id="pwa-install-btn" class="bg-white text-blue-700 px-3.5 py-1.5 text-[10px] font-black rounded-xl hover:bg-blue-50 active:scale-95 transition shadow-sm whitespace-nowrap">
+                Install
+              </button>
+            </div>
+          </div>
+
+          <!-- Premium PhonePe/GPay Style Hero Card -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-6 text-white shadow-xl shadow-blue-600/15">
+            <!-- Glass Overlay Lines -->
+            <div class="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-white/5 blur-xl"></div>
+            <div class="absolute -left-10 -bottom-10 h-32 w-32 rounded-full bg-blue-500/10 blur-xl"></div>
+            
+            <div class="flex justify-between items-center">
+              <p class="text-[10px] font-black tracking-wider text-blue-100/90 uppercase">TODAY'S NET COLLECTION</p>
+              <span class="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[9px] font-extrabold text-blue-100">
+                <i data-lucide="activity" class="h-3 w-3 text-emerald-300 animate-pulse"></i> ACTIVE
+              </span>
+            </div>
+
+            <div class="mt-2.5 flex items-baseline gap-1.5">
+              <span class="text-2xl font-bold text-blue-200">₹</span>
+              <span id="today-amount" class="text-4xl font-black tracking-tight font-mono">1,450.00</span>
+            </div>
+
+            <!-- Target Progress bar -->
+            <div class="mt-5 space-y-1.5">
+              <div class="flex justify-between text-[10px] font-bold text-blue-200">
+                <span>Daily Milestone Target: ₹5,000</span>
+                <span id="target-percent-label">29%</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-blue-950/40 overflow-hidden">
+                <div id="target-progress-fill" class="progress-fill h-full bg-gradient-to-r from-emerald-400 to-teal-300" style="width: 29%"></div>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-3 gap-3 border-t border-white/10 pt-4.5">
+              <div class="flex items-center gap-2">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                  <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-300"></i>
+                </div>
+                <div>
+                  <p class="text-[8px] text-blue-100/80 font-semibold uppercase tracking-wider">Total Sales</p>
+                  <p id="total-tx-count" class="text-sm font-black font-mono tracking-tight">12</p>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-2">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                  <i data-lucide="trending-up" class="h-4 w-4 text-teal-300"></i>
+                </div>
+                <div>
+                  <p class="text-[8px] text-blue-100/80 font-semibold uppercase tracking-wider">Avg Basket</p>
+                  <p id="avg-tx-amount" class="text-sm font-black font-mono tracking-tight">₹120.80</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                  <i data-lucide="clock" class="h-4 w-4 text-cyan-300"></i>
+                </div>
+                <div>
+                  <p class="text-[8px] text-blue-100/80 font-semibold uppercase tracking-wider">Last Pay</p>
+                  <p id="last-payment-time" class="text-xs font-black font-mono tracking-tight">--:--</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HIDDEN DEVELOPER MODE (Unlocks on header double tap) -->
+          <div id="developer-drawer" class="hidden premium-card rounded-2xl p-4 border-dashed border-blue-300 bg-blue-50/10 dark:bg-blue-950/5 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+              <h3 class="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                <i data-lucide="terminal" class="h-4 w-4"></i>
+                Soundbox Sandbox (Developer Mode)
+              </h3>
+              <button onclick="toggleDeveloperDrawer()" class="text-[10px] font-bold text-slate-500 hover:text-slate-800">Close</button>
+            </div>
+            
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              Use this sandbox block to trigger realistic client payments. Each payment triggers native voice synthesizer outputs, chime chords, and interactive full-screen flash panels.
+            </p>
+
+            <div class="grid grid-cols-4 gap-2">
+              <button onclick="simulateReceipt(10, 'GPay')" class="flex flex-col items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-2 transition active:scale-95 cursor-pointer">
+                <span class="text-xs font-bold text-slate-700 dark:text-white">₹10</span>
+                <span class="text-[9px] text-blue-500 font-bold mt-0.5">Google Pay</span>
+              </button>
+              <button onclick="simulateReceipt(150, 'PhonePe')" class="flex flex-col items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-2 transition active:scale-95 cursor-pointer">
+                <span class="text-xs font-bold text-slate-700 dark:text-white">₹150</span>
+                <span class="text-[9px] text-purple-500 font-bold mt-0.5">PhonePe</span>
+              </button>
+              <button onclick="simulateReceipt(500, 'Paytm')" class="flex flex-col items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-2 transition active:scale-95 cursor-pointer">
+                <span class="text-xs font-bold text-slate-700 dark:text-white">₹500</span>
+                <span class="text-[9px] text-cyan-500 font-bold mt-0.5">Paytm</span>
+              </button>
+              <button onclick="simulateReceipt(2000, 'BHIM')" class="flex flex-col items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-2 transition active:scale-95 cursor-pointer">
+                <span class="text-xs font-bold text-slate-700 dark:text-white">₹2k</span>
+                <span class="text-[9px] text-emerald-500 font-bold mt-0.5">BHIM</span>
+              </button>
+            </div>
+
+            <!-- Custom simulator form -->
+            <div class="flex gap-2.5">
+              <div class="relative flex-1">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">₹</span>
+                <input id="custom-sim-amount" type="number" placeholder="Enter amount (e.g., 250)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2 pl-6 pr-3 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" />
+              </div>
+              <select id="custom-sim-app" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 text-xs font-bold dark:text-white">
+                <option value="PhonePe">PhonePe</option>
+                <option value="GPay" selected>Google Pay</option>
+                <option value="Paytm">Paytm</option>
+                <option value="BHIM">BHIM UPI</option>
+              </select>
+              <button onclick="triggerCustomSimulation()" class="rounded-xl bg-blue-600 px-4 text-xs font-bold text-white shadow-md hover:bg-blue-700 active:scale-95 transition cursor-pointer">
+                Simulate
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Actions -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <button onclick="navigateTo('qr')" class="premium-card rounded-2xl p-4 flex items-center gap-3.5 bg-white text-left cursor-pointer">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
+                <i data-lucide="qr-code" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-black text-slate-800 dark:text-white">Show Pay QR</h4>
+                <p class="text-[10px] text-slate-400 mt-0.5">Instant Scan & Pay</p>
+              </div>
+            </button>
+            <button onclick="navigateTo('reports')" class="premium-card rounded-2xl p-4 flex items-center gap-3.5 bg-white text-left cursor-pointer">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400">
+                <i data-lucide="bar-chart-2" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-black text-slate-800 dark:text-white">View Reports</h4>
+                <p class="text-[10px] text-slate-400 mt-0.5">Weekly stats & Exports</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Recent Payments Log -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-black uppercase tracking-wider text-slate-500">Live Transaction Feed</h3>
+              <button id="dev-sandbox-reveal" onclick="toggleDeveloperDrawer()" class="text-[10px] font-black text-blue-600 dark:text-blue-400 cursor-pointer flex items-center gap-1 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-lg">
+                <i data-lucide="plus-circle" class="h-3 w-3"></i> Simulate Pay
+              </button>
+            </div>
+
+            <!-- Dynamic Payments Container -->
+            <div id="payments-list" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
+              <!-- Dynamically populated from script -->
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ================= TAB 2: REPORTS ================= -->
+        <section id="section-reports" class="hidden space-y-4">
+          
+          <!-- Animated Stat Cards Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Card 1: Today's Collection -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+              <div class="absolute right-1 top-1 h-8 w-8 text-blue-500/15 group-hover:text-blue-500/25 transition-colors">
+                <i data-lucide="sun" class="h-8 w-8"></i>
+              </div>
+              <div>
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Today's Collection</span>
+                <p id="stat-today-amount" class="text-lg font-black font-mono mt-0.5 text-slate-800 dark:text-white">₹0.00</p>
+              </div>
+              <p class="text-[8px] text-emerald-600 dark:text-emerald-400 font-extrabold flex items-center gap-1 mt-1.5">
+                <span class="h-1 w-1 rounded-full bg-emerald-500 animate-pulse"></span> LIVE SYNC
+              </p>
+            </div>
+
+            <!-- Card 2: Weekly Collection -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+              <div class="absolute right-1 top-1 h-8 w-8 text-emerald-500/15 group-hover:text-emerald-500/25 transition-colors">
+                <i data-lucide="calendar" class="h-8 w-8"></i>
+              </div>
+              <div>
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Weekly Collection</span>
+                <p id="stat-weekly-amount" class="text-lg font-black font-mono mt-0.5 text-slate-800 dark:text-white">₹0.00</p>
+              </div>
+              <p id="stat-weekly-count" class="text-[8px] text-slate-400 dark:text-slate-500 mt-1.5 font-medium">0 transactions</p>
+            </div>
+
+            <!-- Card 3: Monthly Collection -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+              <div class="absolute right-1 top-1 h-8 w-8 text-purple-500/15 group-hover:text-purple-500/25 transition-colors">
+                <i data-lucide="calendar-days" class="h-8 w-8"></i>
+              </div>
+              <div>
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Monthly Collection</span>
+                <p id="stat-monthly-amount" class="text-lg font-black font-mono mt-0.5 text-slate-800 dark:text-white">₹0.00</p>
+              </div>
+              <p id="stat-monthly-count" class="text-[8px] text-slate-400 dark:text-slate-500 mt-1.5 font-medium">0 transactions</p>
+            </div>
+
+            <!-- Card 4: Average Basket -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+              <div class="absolute right-1 top-1 h-8 w-8 text-amber-500/15 group-hover:text-amber-500/25 transition-colors">
+                <i data-lucide="trending-up" class="h-8 w-8"></i>
+              </div>
+              <div>
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Avg Basket Value</span>
+                <p id="stat-avg-amount" class="text-lg font-black font-mono mt-0.5 text-slate-800 dark:text-white">₹0.00</p>
+              </div>
+              <p id="stat-total-tx-label" class="text-[8px] text-slate-400 dark:text-slate-500 mt-1.5 font-medium">0 total txns</p>
+            </div>
+
+            <!-- Card 5: Highest Payment -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+              <div class="absolute right-1 top-1 h-8 w-8 text-rose-500/15 group-hover:text-rose-500/25 transition-colors">
+                <i data-lucide="trophy" class="h-8 w-8"></i>
+              </div>
+              <div>
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Highest Payment</span>
+                <p id="stat-highest-amount" class="text-lg font-black font-mono mt-0.5 text-slate-800 dark:text-white">₹0.00</p>
+              </div>
+              <p id="stat-highest-customer" class="text-[8px] text-slate-400 dark:text-slate-500 mt-1.5 font-medium">No payments yet</p>
+            </div>
+
+            <!-- Card 6: Last Payment -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+              <div class="absolute right-1 top-1 h-8 w-8 text-cyan-500/15 group-hover:text-cyan-500/25 transition-colors">
+                <i data-lucide="history" class="h-8 w-8"></i>
+              </div>
+              <div>
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Last Payment</span>
+                <p id="stat-last-amount" class="text-lg font-black font-mono mt-0.5 text-slate-800 dark:text-white">₹0.00</p>
+              </div>
+              <p id="stat-last-customer" class="text-[8px] text-slate-400 dark:text-slate-500 mt-1.5 font-medium">No payments yet</p>
+            </div>
+
+            <!-- Card 7: Total Customers -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative overflow-hidden group col-span-2">
+              <div class="absolute right-2 top-1.5 h-10 w-10 text-indigo-500/15 group-hover:text-indigo-500/25 transition-colors">
+                <i data-lucide="users" class="h-10 w-10"></i>
+              </div>
+              <div>
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-wider">Total Unique Customers</span>
+                <p id="stat-total-customers" class="text-lg font-black font-mono mt-0.5 text-slate-800 dark:text-white">0</p>
+              </div>
+              <p id="stat-total-customers-label" class="text-[8px] text-slate-400 dark:text-slate-500 mt-1.5 font-medium">0 unique payers recorded</p>
+            </div>
+          </div>
+
+          <!-- Chart Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+              <h3 class="text-sm font-black text-slate-800 dark:text-white uppercase tracking-tight flex items-center gap-1.5">
+                <i data-lucide="bar-chart-3" class="h-4.5 w-4.5 text-blue-600"></i>
+                Performance Analytics
+              </h3>
+              <!-- Range filter -->
+              <select id="reports-range" onchange="changeReportRange()" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-1 px-2.5 text-xs font-extrabold dark:text-white">
+                <option value="daily" selected>Daily Summary</option>
+                <option value="weekly">Weekly Analysis</option>
+                <option value="monthly">Monthly Overview</option>
+              </select>
+            </div>
+
+            <!-- Key metrics row -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Gross Volume</p>
+                <p id="reports-gross-vol" class="text-xl font-black font-mono mt-1 text-slate-800 dark:text-white">₹0</p>
+              </div>
+              <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Sales Volume</p>
+                <p id="reports-tx-count" class="text-xl font-black font-mono mt-1 text-slate-800 dark:text-white">0 Txns</p>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Responsive Chart Container -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400 px-1">
+                <span>Transaction Trend</span>
+                <span id="chart-legend" class="text-blue-600 dark:text-blue-400">Total Collection (₹)</span>
+              </div>
+              
+              <!-- Clean Pure SVG Bar/Line Chart -->
+              <div class="relative bg-slate-50 dark:bg-slate-800/40 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-800 flex items-center justify-center">
+                <svg id="reports-svg-chart" viewBox="0 0 400 200" class="w-full h-44 overflow-visible">
+                  <!-- Dynamically filled by script -->
+                </svg>
+              </div>
+            </div>
+
+            <!-- Export Buttons -->
+            <div class="pt-2">
+              <label class="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Export Statements</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="exportToFormat('pdf')" class="flex items-center justify-center gap-1 rounded-xl bg-rose-50 dark:bg-rose-950/20 py-2.5 text-xs font-bold text-rose-700 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 hover:bg-rose-100 transition active:scale-95 cursor-pointer">
+                  <i data-lucide="file-text" class="h-4 w-4"></i> PDF Report
+                </button>
+                <button onclick="exportToFormat('csv')" class="flex items-center justify-center gap-1 rounded-xl bg-blue-50 dark:bg-blue-950/20 py-2.5 text-xs font-bold text-blue-700 dark:text-blue-400 border border-blue-100 dark:border-blue-900/30 hover:bg-blue-100 transition active:scale-95 cursor-pointer">
+                  <i data-lucide="table-properties" class="h-4 w-4"></i> CSV Data
+                </button>
+                <button onclick="exportToFormat('xlsx')" class="flex items-center justify-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 py-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/30 hover:bg-emerald-100 transition active:scale-95 cursor-pointer">
+                  <i data-lucide="file-spreadsheet" class="h-4 w-4"></i> Excel Sheet
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Transaction Ledger and Payment History Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-5 space-y-4">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-sm font-black text-slate-800 dark:text-white uppercase tracking-tight flex items-center gap-1.5">
+                <i data-lucide="receipt" class="h-4.5 w-4.5 text-blue-600"></i>
+                Merchant Ledger Book
+              </h3>
+              
+              <!-- Search Bar -->
+              <div class="relative w-full mt-1.5">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                  <i data-lucide="search" class="h-4 w-4"></i>
+                </span>
+                <input id="ledger-search-input" type="text" placeholder="Search customer, amount or txn ID..." class="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 pl-10 pr-3.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" oninput="filterAndRenderLedger()" />
+              </div>
+
+              <!-- Quick Date Filters Buttons Row -->
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button onclick="setLedgerFilter('today')" id="filter-btn-today" class="px-2.5 py-1 text-[10px] font-bold rounded-full border border-blue-600 bg-blue-600 text-white transition duration-200 cursor-pointer">Today</button>
+                <button onclick="setLedgerFilter('yesterday')" id="filter-btn-yesterday" class="px-2.5 py-1 text-[10px] font-bold rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition duration-200 cursor-pointer">Yesterday</button>
+                <button onclick="setLedgerFilter('7days')" id="filter-btn-7days" class="px-2.5 py-1 text-[10px] font-bold rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition duration-200 cursor-pointer">Last 7 Days</button>
+                <button onclick="setLedgerFilter('month')" id="filter-btn-month" class="px-2.5 py-1 text-[10px] font-bold rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition duration-200 cursor-pointer">This Month</button>
+                <button onclick="setLedgerFilter('custom')" id="filter-btn-custom" class="px-2.5 py-1 text-[10px] font-bold rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition duration-200 cursor-pointer flex items-center gap-1">Custom <i data-lucide="calendar" class="h-3 w-3"></i></button>
+              </div>
+
+              <!-- Custom Date Fields (shown only when 'custom' selected) -->
+              <div id="ledger-custom-date-container" class="hidden grid grid-cols-2 gap-2 mt-2 bg-slate-50 dark:bg-slate-800/40 p-3 rounded-2xl border border-slate-150 dark:border-slate-800">
+                <div class="space-y-1">
+                  <label class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">Start Date</label>
+                  <input id="ledger-date-start" type="date" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500 dark:text-white" onchange="filterAndRenderLedger()" />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">End Date</label>
+                  <input id="ledger-date-end" type="date" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500 dark:text-white" onchange="filterAndRenderLedger()" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Ledger Payments List -->
+            <div id="ledger-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1">
+              <!-- Dynamically populated from script -->
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ================= TAB 3: QR CODE SCREEN ================= -->
+        <section id="section-qr" class="hidden space-y-4">
+          
+          <div class="premium-card rounded-3xl p-6 flex flex-col items-center text-center space-y-4 bg-white dark:bg-slate-900">
+            
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 px-3.5 py-1 text-[10px] font-black uppercase tracking-wider">
+                BHIM UPI QR Code
+              </span>
+              <h2 id="qr-shop-name" class="mt-2 text-xl font-extrabold text-slate-800 dark:text-white tracking-tight">LVS Store</h2>
+              <div id="qr-upi-display" class="mt-1 inline-flex items-center gap-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 px-3 py-1 font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                lvs@ybl
+              </div>
+            </div>
+
+            <!-- Premium Scan Container Frame with blinking neon glow corners -->
+            <div class="relative flex items-center justify-center p-4.5 bg-slate-50 dark:bg-slate-950/40 rounded-3xl border-2 border-dashed border-slate-200 dark:border-slate-800 shadow-inner">
+              <!-- Scanner glowing corners -->
+              <div class="absolute -left-[2px] -top-[2px] h-6 w-6 border-l-4 border-t-4 border-blue-600 rounded-tl-xl"></div>
+              <div class="absolute -right-[2px] -top-[2px] h-6 w-6 border-r-4 border-t-4 border-blue-600 rounded-tr-xl"></div>
+              <div class="absolute -left-[2px] -bottom-[2px] h-6 w-6 border-l-4 border-b-4 border-blue-600 rounded-bl-xl"></div>
+              <div class="absolute -right-[2px] -bottom-[2px] h-6 w-6 border-r-4 border-b-4 border-blue-600 rounded-br-xl"></div>
+              
+              <!-- QR Code loader display -->
+              <div id="qr-container" class="h-56 w-56 overflow-hidden bg-white flex items-center justify-center shadow-lg rounded-2xl border border-slate-100">
+                <img id="qr-image" src="" alt="UPI Scan To Pay" class="h-52 w-52 object-contain transition-opacity duration-300" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 justify-center text-slate-500 dark:text-slate-400">
+              <i data-lucide="scan" class="h-4 w-4 text-blue-600 animate-pulse"></i>
+              <span class="text-xs font-bold uppercase tracking-wider">Scan using any UPI App</span>
+            </div>
+
+            <!-- Dynamic UPI Partner Badges -->
+            <div class="flex justify-center items-center gap-4 py-1 text-slate-400">
+              <span class="text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Supports:</span>
+              <span class="text-[10px] font-bold text-blue-600 dark:text-blue-400">GPay</span>
+              <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400">PhonePe</span>
+              <span class="text-[10px] font-bold text-cyan-600 dark:text-cyan-400">Paytm</span>
+              <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">BHIM</span>
+            </div>
+
+            <!-- Create Custom Amount QR form -->
+            <div class="w-full border-t border-slate-100 dark:border-slate-800 pt-4 text-left space-y-3">
+              <div>
+                <label class="block text-xs font-black text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">Create Custom Amount QR</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">₹</span>
+                  <input id="qr-amount-input" type="number" placeholder="Enter custom amount (e.g., 250)" oninput="generateDynamicQR()" class="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 pl-8 pr-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" min="1" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-black text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">Payment Note / Remarks</label>
+                <input id="qr-note-input" type="text" placeholder="Enter custom remarks (e.g. Table 4)" oninput="generateDynamicQR()" class="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 px-4 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" />
+              </div>
+            </div>
+
+            <!-- Action Buttons Grid -->
+            <div class="w-full grid grid-cols-3 gap-2.5 pt-2">
+              <button onclick="shareQR()" class="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 active:scale-95 transition cursor-pointer">
+                <i data-lucide="share-2" class="h-4 w-4 text-blue-600"></i> Share
+              </button>
+              <button onclick="downloadQR()" class="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 active:scale-95 transition cursor-pointer">
+                <i data-lucide="download" class="h-4 w-4 text-emerald-600"></i> Download
+              </button>
+              <button onclick="printQRCode()" class="flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-blue-600 py-3 text-xs font-bold text-white hover:bg-blue-700 active:scale-95 transition shadow-lg shadow-blue-500/10 cursor-pointer">
+                <i data-lucide="printer" class="h-4 w-4"></i> Print Standee
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Standard safety notice -->
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+            <div class="flex gap-3 text-left">
+              <div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 p-2 text-blue-600 dark:text-blue-400 flex-shrink-0">
+                <i data-lucide="shield-check" class="h-5 w-5"></i>
+              </div>
+              <p class="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400 font-medium">
+                This dynamic QR conforms to BHIM-UPI specifications. All digital payments go directly into your merchant bank account mapped to your selected UPI handle. LVS Soundbox doesn't charge commission on transaction fees.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ================= TAB 5: BUSINESS PROFILE SECTION ================= -->
+        <section id="section-profile" class="hidden space-y-4">
+          <div class="flex items-center justify-between px-1">
+            <button onclick="navigateTo('home')" class="flex items-center gap-1 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-black text-slate-700 dark:text-slate-300 hover:bg-slate-150 dark:hover:bg-slate-700 transition active:scale-95 cursor-pointer">
+              <i data-lucide="chevron-left" class="h-4 w-4"></i> Home
+            </button>
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-500">Business Profile</h3>
+            <div class="w-16"></div>
+          </div>
+
+          <!-- Profile editing card -->
+          <div class="premium-card rounded-3xl p-5 space-y-4">
+            
+            <!-- Logo Uploader Field -->
+            <div class="flex items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+              <div class="relative h-16 w-16 shrink-0 rounded-2xl bg-slate-50 dark:bg-slate-800 border-2 border-dashed border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden group">
+                <img id="profile-logo-preview" class="h-full w-full object-cover hidden" />
+                <i id="profile-logo-placeholder" data-lucide="store" class="h-8 w-8 text-slate-400 group-hover:scale-110 transition"></i>
+                <input id="profile-logo-input" type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleLogoUpload(event)" />
+              </div>
+              <div class="space-y-1">
+                <h4 class="text-xs font-black text-slate-700 dark:text-white">Shop Logo</h4>
+                <p class="text-[10px] text-slate-400">PNG or JPG, stored locally in IndexedDB</p>
+                <div class="flex gap-2">
+                  <button onclick="document.getElementById('profile-logo-input').click()" class="text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">Upload Image</button>
+                  <button onclick="removeProfileLogo()" class="text-[10px] font-bold text-rose-600 hover:underline cursor-pointer">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shop Info Fields -->
+            <div class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label class="text-[10px] font-bold uppercase text-slate-400">Shop / Business Name</label>
+                  <input id="profile-shop-name" type="text" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" value="LVS Store" />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] font-bold uppercase text-slate-400">Owner Full Name</label>
+                  <input id="profile-owner-name" type="text" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" value="Sandeep Sunny" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label class="text-[10px] font-bold uppercase text-slate-400">Merchant Mobile</label>
+                  <input id="profile-mobile" type="tel" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" value="+91 98765 43210" />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] font-bold uppercase text-slate-400">Merchant UPI ID (VPA)</label>
+                  <input id="profile-upi" type="text" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white text-blue-600 dark:text-blue-400" value="lvs@ybl" />
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold uppercase text-slate-400">Shop Address</label>
+                <textarea id="profile-address" rows="2" placeholder="Enter shop physical address..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white resize-none"></textarea>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold uppercase text-slate-400">GSTIN Number (Optional)</label>
+                <input id="profile-gst" type="text" placeholder="Enter business GST Number" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" />
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="saveBusinessProfile()" class="w-full py-3 rounded-2xl bg-blue-600 text-xs font-black text-white hover:bg-blue-700 shadow-md active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5">
+                <i data-lucide="check" class="h-4 w-4"></i> Save Business Profile
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ================= TAB 4: SETTINGS SECTION ================= -->
+        <section id="section-settings" class="hidden space-y-4">
+          
+          <!-- BUSINESS CARD SECTION -->
+          <div class="premium-card rounded-3xl p-5 space-y-4">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <i data-lucide="briefcase" class="h-4 w-4 text-blue-600"></i>
+              Merchant Business Info
+            </h3>
+
+            <!-- Link to complete business profile page -->
+            <button onclick="navigateTo('profile')" class="w-full py-3 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/30 text-xs font-black text-blue-700 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900 transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 mb-2">
+              <i data-lucide="user-cog" class="h-4 w-4"></i> Complete Business Profile
+            </button>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold uppercase text-slate-400">Shop / Business Name</label>
+                <input id="settings-shop-name" type="text" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" value="LVS Store" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold uppercase text-slate-400">Owner Full Name</label>
+                <input id="settings-owner-name" type="text" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" value="Sandeep Sunny" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold uppercase text-slate-400">Merchant Mobile</label>
+                <input id="settings-mobile" type="tel" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white" value="+91 98765 43210" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold uppercase text-slate-400">Merchant UPI ID (VPA)</label>
+                <input id="settings-upi-id" type="text" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white text-blue-600 dark:text-blue-400" value="lvs@ybl" />
+              </div>
+            </div>
+          </div>
+
+          <!-- VOICE CONTROLS & SELECTION -->
+          <div class="premium-card rounded-3xl p-5 space-y-4">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <i data-lucide="speech" class="h-4 w-4 text-blue-600"></i>
+              Voice & Sound Engine
+            </h3>
+
+            <!-- Custom Premium Voice Pack Options -->
+            <div class="space-y-1.5">
+              <label class="text-[10px] font-bold uppercase text-slate-400">Premium Audio Voice Packs</label>
+              <div class="grid grid-cols-1 gap-2">
+                <select id="settings-voice-pack" onchange="changeVoicePack()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white">
+                  <option value="te-female">Telugu Female (తెలుగు - శాంత)</option>
+                  <option value="te-male">Telugu Male (తెలుగు - ప్రకాష్)</option>
+                  <option value="en-female" selected>English Female (British Chime)</option>
+                  <option value="en-male">English Male (US Deep Chime)</option>
+                  <option value="hi-female">Hindi Female (हिन्दी - कोमल)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Sliders for speed, volume, pitch -->
+            <div class="space-y-3.5 pt-1.5">
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500">
+                  <span>Terminal Alert Volume</span>
+                  <span id="label-volume">100%</span>
+                </div>
+                <input id="settings-volume" type="range" min="0" max="1" step="0.1" value="1" oninput="updateSettingsLabels()" class="w-full accent-blue-600" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10px] font-bold text-slate-500">
+                    <span>Voice Speed</span>
+                    <span id="label-speed">1.0x</span>
+                  </div>
+                  <input id="settings-speed" type="range" min="0.5" max="1.5" step="0.1" value="1.0" oninput="updateSettingsLabels()" class="w-full accent-blue-600" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10px] font-bold text-slate-500">
+                    <span>Vocal Pitch</span>
+                    <span id="label-pitch">1.0</span>
+                  </div>
+                  <input id="settings-pitch" type="range" min="0.5" max="1.5" step="0.1" value="1.0" oninput="updateSettingsLabels()" class="w-full accent-blue-600" />
+                </div>
+              </div>
+            </div>
+
+            <button onclick="testSelectedVoice()" class="w-full flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 py-2.5 text-xs font-bold text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition active:scale-95 cursor-pointer">
+              <i data-lucide="volume-2" class="h-4 w-4 text-blue-600"></i> Test Audio Synthesizer
+            </button>
+          </div>
+
+          <!-- SYSTEM VOICES DIAGNOSTICS & SELECTOR -->
+          <div class="premium-card rounded-3xl p-5 space-y-4" id="voices-diagnostic-container">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <i data-lucide="activity" class="h-4 w-4 text-emerald-600"></i>
+              TTS Voice Diagnostics & Selector
+            </h3>
+
+            <!-- Diagnostic Info -->
+            <div class="bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-2">
+              <h4 class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Diagnostic Status</h4>
+              <div class="grid grid-cols-1 gap-1.5 text-xs">
+                <div class="flex justify-between items-center gap-4">
+                  <span class="text-slate-500 font-medium">Available Voices:</span>
+                  <span id="diag-voice-count" class="font-bold text-slate-850 dark:text-slate-100">0</span>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <span class="text-slate-500 font-medium">Selected Voice Pack:</span>
+                  <span id="diag-voice-pack" class="font-bold text-slate-850 dark:text-slate-100">-</span>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <span class="text-slate-500 font-medium">Active Speech Voice:</span>
+                  <span id="diag-active-voice" class="font-mono text-[10px] font-bold text-slate-850 dark:text-slate-100 text-right break-all truncate max-w-[180px]">-</span>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <span class="text-slate-500 font-medium">Language Tag:</span>
+                  <span id="diag-voice-lang" class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">-</span>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <span class="text-slate-500 font-medium">Telugu Support:</span>
+                  <span id="diag-telugu-status" class="font-bold text-emerald-600 dark:text-emerald-400">Checking...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- All Installed Voices Dropdown -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <label class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">System Voice Override</label>
+                <button onclick="manuallyRefreshVoices()" class="text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer">
+                  <i data-lucide="rotate-cw" class="h-3 w-3"></i> Refresh Voices
+                </button>
+              </div>
+              <select id="settings-system-voice" onchange="changeSystemVoiceOverride()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white">
+                <!-- Will be populated dynamically -->
+              </select>
+            </div>
+
+            <!-- Instruction Box when Telugu voice is missing -->
+            <div id="telugu-instructions" class="hidden bg-amber-50 dark:bg-amber-950/20 p-4 rounded-2xl border border-amber-100 dark:border-amber-900/40 space-y-2.5">
+              <div class="flex items-center gap-2 text-amber-800 dark:text-amber-400">
+                <i data-lucide="alert-triangle" class="h-4 w-4 shrink-0"></i>
+                <span class="text-xs font-black">Telugu Voice Not Installed on Device</span>
+              </div>
+              <p class="text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed">
+                To experience native high-fidelity soundbox alerts in Telugu, please follow these setup instructions:
+              </p>
+              <div class="space-y-2 text-[10px] text-amber-800 dark:text-amber-300">
+                <div class="border-t border-amber-200/50 dark:border-amber-900/20 pt-1.5">
+                  <strong class="font-bold">📱 Android:</strong> Go to <span class="bg-amber-100/60 dark:bg-amber-900/30 px-1 rounded">Settings → System → Languages & Input → Text-to-Speech</span>. Click the settings icon next to your TTS Engine, tap <span class="bg-amber-100/60 dark:bg-amber-900/30 px-1 rounded">Install Voice Data</span> and select <span class="font-bold">Telugu (India)</span>.
+                </div>
+                <div class="border-t border-amber-200/50 dark:border-amber-900/20 pt-1.5">
+                  <strong class="font-bold">💻 Windows:</strong> Navigate to <span class="bg-amber-100/60 dark:bg-amber-900/30 px-1 rounded">Settings → Time & Language → Speech</span>. Under "Manage Voices", click <span class="bg-amber-100/60 dark:bg-amber-900/30 px-1 rounded">Add Voices</span>, search for <span class="font-bold">Telugu</span>, and install the Speech Pack.
+                </div>
+                <div class="border-t border-amber-200/50 dark:border-amber-900/20 pt-1.5">
+                  <strong class="font-bold">🌐 Chrome:</strong> Use the browser's built-in <span class="font-bold">Google Telugu</span> voice if available, or allow the browser to connect online to stream premium high-quality Google voices.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- APPEARANCE & SYSTEM FLAGS -->
+          <div class="premium-card rounded-3xl p-5 space-y-4">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <i data-lucide="palette" class="h-4 w-4 text-blue-600"></i>
+              Appearance & Alerts
+            </h3>
+
+            <!-- Light/Dark theme -->
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="text-xs font-black text-slate-700 dark:text-white">Dark Visual Theme</span>
+                <span class="text-[10px] text-slate-400">Turn on slate visual mode</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="settings-theme-toggle" type="checkbox" onchange="toggleDarkTheme()" class="sr-only peer">
+                <div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+
+            <!-- Sound intro chime -->
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="text-xs font-black text-slate-700 dark:text-white">Play Sound Chime</span>
+                <span class="text-[10px] text-slate-400">Play standard chime chord before speech</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="settings-chime" type="checkbox" checked class="sr-only peer">
+                <div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- DATA & STATEMENT FLOW -->
+          <div class="premium-card rounded-3xl p-5 space-y-4">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <i data-lucide="database" class="h-4 w-4 text-blue-600"></i>
+              Local Data Storage
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <button onclick="exportJSONBackup()" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 text-xs font-bold text-slate-700 dark:text-white hover:bg-slate-50 transition active:scale-95 cursor-pointer">
+                <i data-lucide="download-cloud" class="h-4 w-4 text-blue-600"></i> Export JSON
+              </button>
+              
+              <div class="relative">
+                <input type="file" id="import-backup-file" onchange="importJSONBackup(event)" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+                <button class="w-full flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 text-xs font-bold text-slate-700 dark:text-white hover:bg-slate-50 transition active:scale-95 pointer-events-none">
+                  <i data-lucide="upload-cloud" class="h-4 w-4 text-emerald-600"></i> Import JSON
+                </button>
+              </div>
+            </div>
+
+            <button onclick="clearHistoryLogs()" class="w-full flex items-center justify-center gap-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/20 py-2.5 text-xs font-bold text-rose-700 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 hover:bg-rose-100 transition active:scale-95 cursor-pointer">
+              <i data-lucide="trash-2" class="h-4 w-4"></i> Purge All Transaction Logs
+            </button>
+          </div>
+
+          <!-- ABOUT CREDITS -->
+          <div class="premium-card rounded-3xl p-5 space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <i data-lucide="info" class="h-4 w-4 text-blue-600"></i>
+              About Soundbox Application
+            </h3>
+
+            <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 font-medium">
+              <div class="flex justify-between">
+                <span>Enterprise Version:</span>
+                <span class="font-mono text-[11px] font-bold text-slate-800 dark:text-white">v2.5.0 (Build 94)</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Privacy Standard:</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold">100% Local / Sandbox</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Publisher / Contact:</span>
+                <span class="font-semibold text-blue-600 dark:text-blue-400">sandeep.sunny921@gmail.com</span>
+              </div>
+            </div>
+            
+            <p class="text-[10px] text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-2.5 mt-1 text-center">
+              All rights reserved. LVS Soundbox integrates standard Web Speech & Web Audio synthesis directly in your secure local container environment.
+            </p>
+          </div>
+
+          <!-- Master Save trigger -->
+          <div class="pb-6">
+            <button onclick="saveMerchantSettings()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 text-sm font-black text-white hover:from-blue-700 hover:to-indigo-800 shadow-lg shadow-blue-500/10 active:scale-95 transition cursor-pointer">
+              Save & Apply Settings
+            </button>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ================= FULLSCREEN PAYMENT POPUP OVERLAY ================= -->
+    <div id="payment-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 dark:bg-slate-950/90 backdrop-blur-md px-4 opacity-0 transition-opacity duration-300">
+      <!-- Confetti Canvas -->
+      <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none w-full h-full z-10"></canvas>
+      
+      <!-- Material Design 3 Soundbox Card -->
+      <div id="payment-overlay-card" class="relative z-20 w-full max-w-[370px] rounded-[32px] bg-white dark:bg-slate-900 p-6 text-center shadow-2xl border border-slate-100 dark:border-slate-800/80 space-y-6 transition-all duration-300 scale-90">
+        
+        <!-- Concentric Ripple Success Icon -->
+        <div class="relative mx-auto flex h-28 w-28 items-center justify-center">
+          <div class="absolute inset-0 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 animate-ripple-1"></div>
+          <div class="absolute inset-2.5 rounded-full bg-emerald-500/15 dark:bg-emerald-500/25 animate-ripple-2"></div>
+          <div class="absolute inset-5 rounded-full bg-emerald-500/20 dark:bg-emerald-500/30 animate-ripple-3"></div>
+          
+          <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 animate-pulse">
+            <svg class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" class="animate-checkmark" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Header / Success Badge -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-center gap-1.5">
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-[10px] font-black text-emerald-700 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30 uppercase tracking-widest">
+              ● Payment Received
+            </span>
+          </div>
+          <h2 id="overlay-amount" class="text-4xl sm:text-5xl font-black font-mono tracking-tight text-slate-800 dark:text-white pt-2.5">₹0.00</h2>
+        </div>
+
+        <!-- Transaction Metadata Grid (Material Style) -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/40 p-4.5 border border-slate-100 dark:border-slate-850 text-left space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider">Customer / Payer</span>
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="user" class="h-3.5 w-3.5 text-slate-400"></i>
+              <span id="overlay-customer" class="text-xs font-black text-slate-800 dark:text-white">Vikram Singh</span>
+            </div>
+          </div>
+          
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider">UPI App / Channel</span>
+            <div id="overlay-app-logo-container" class="flex items-center gap-1.5">
+              <!-- Inline Brand SVG or Chip gets injected here -->
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider">Transaction Ref ID</span>
+            <span id="overlay-ref" class="text-xs font-mono font-bold text-slate-600 dark:text-slate-400">UPI492048102830</span>
+          </div>
+
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider">Received Time</span>
+            <span id="overlay-time" class="text-xs font-mono font-bold text-slate-600 dark:text-slate-400">--:--:--</span>
+          </div>
+        </div>
+
+        <!-- Speaker manual replay & close controls -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button onclick="replayPopupVoice()" class="flex items-center justify-center gap-1.5 rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-50 dark:bg-slate-800/60 py-3 text-xs font-bold text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95 cursor-pointer">
+            <i data-lucide="volume-2" class="h-4 w-4 text-blue-600 dark:text-blue-400"></i> Replay Alert
+          </button>
+          
+          <button onclick="dismissPaymentPopup()" class="rounded-2xl bg-blue-600 py-3 text-xs font-bold text-white hover:bg-blue-700 active:scale-95 transition shadow-lg shadow-blue-500/20 cursor-pointer">
+            Got It
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= DETAILED PAYMENT POPUP MODAL ================= -->
+    <div id="payment-detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-md px-4 transition-all duration-300">
+      <div class="animate-popup relative w-full max-w-sm rounded-[32px] bg-white dark:bg-slate-900 p-6 shadow-2xl border border-slate-150 dark:border-slate-800 space-y-4 max-h-[90vh] overflow-y-auto">
+        
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <i data-lucide="receipt-text" class="h-4 w-4 text-blue-600"></i>
+            Payment Receipt
+          </h3>
+          <button onclick="closeDetailModal()" class="rounded-full p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
+            <i data-lucide="x" class="h-4.5 w-4.5"></i>
+          </button>
+        </div>
+
+        <!-- Shop Branding header -->
+        <div class="flex flex-col items-center gap-1 border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div class="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-100 dark:border-blue-900/30 overflow-hidden shrink-0">
+            <img id="detail-shop-logo" class="h-full w-full object-cover hidden" />
+            <i id="detail-shop-logo-placeholder" data-lucide="store" class="h-5 w-5"></i>
+          </div>
+          <h4 id="detail-shop-name" class="text-xs font-black text-slate-800 dark:text-white tracking-tight">LVS Store</h4>
+          <p id="detail-shop-gst" class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider hidden"></p>
+        </div>
+
+        <!-- Payer Avatar and Amount -->
+        <div class="text-center space-y-1.5 py-1">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-sans text-xs font-black border border-blue-100 dark:border-blue-900/40" id="detail-cust-initials">
+            VS
+          </div>
+          <div class="space-y-0.5">
+            <h2 id="detail-customer" class="text-sm font-black text-slate-800 dark:text-white">Vikram Singh</h2>
+            <p id="detail-amount" class="text-2xl font-black font-mono tracking-tight text-emerald-600 dark:text-emerald-400">+₹500.00</p>
+          </div>
+        </div>
+
+        <!-- Grid of Details -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-800 space-y-2.5 text-xs text-left">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-bold text-slate-400 uppercase">Status</span>
+            <span id="detail-status" class="inline-flex rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[9px] font-black text-emerald-700 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/30">● SUCCESS</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-bold text-slate-400 uppercase">Transaction Date</span>
+            <span id="detail-date" class="font-bold text-slate-700 dark:text-slate-200">25 Jun 2026</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-bold text-slate-400 uppercase">Received Time</span>
+            <span id="detail-time" class="font-bold text-slate-700 dark:text-slate-200">10:15:23 PM</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-bold text-slate-400 uppercase">UPI Service</span>
+            <div id="detail-app-logo-container" class="flex items-center gap-1">
+              <span id="detail-app-badge" class="inline-block border text-[8.5px] font-black tracking-wider px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-900/30 font-sans">GOOGLE PAY</span>
+            </div>
+          </div>
+          <div class="flex justify-between items-center border-t border-slate-150 dark:border-slate-750 pt-2.5 mt-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase">Transaction ID</span>
+            <div class="flex items-center gap-1.5 font-mono text-slate-600 dark:text-slate-400">
+              <span id="detail-ref" class="font-bold">UPI492048102830</span>
+              <button onclick="copyDetailTxID()" class="text-blue-600 hover:text-blue-700 dark:text-blue-400 hover:scale-110 active:scale-90 transition cursor-pointer" title="Copy Transaction ID">
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes Section (View / Edit) -->
+        <div class="space-y-1.5 text-left">
+          <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+            <i data-lucide="pencil-line" class="h-3.5 w-3.5 text-slate-400"></i> Merchant Notes / Remarks
+          </label>
+          <div class="flex gap-2">
+            <input id="detail-notes-input" type="text" placeholder="Add custom notes (e.g. Table 4 dinner)..." class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500 dark:text-white" />
+            <button onclick="saveDetailNote()" class="rounded-xl bg-blue-600 text-white px-3.5 text-xs font-bold hover:bg-blue-700 active:scale-95 transition shadow-sm cursor-pointer">
+              Save
+            </button>
+          </div>
+        </div>
+
+        <!-- Receipt Action Buttons -->
+        <div class="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="shareReceipt()" class="flex flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 text-[10px] font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition active:scale-95 cursor-pointer">
+              <i data-lucide="share-2" class="h-4 w-4 text-blue-600"></i> Share
+            </button>
+            <button onclick="downloadReceiptPDF()" class="flex flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2.5 text-[10px] font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition active:scale-95 cursor-pointer">
+              <i data-lucide="file-text" class="h-4 w-4 text-emerald-600"></i> Save PDF
+            </button>
+            <button onclick="printReceipt()" class="flex flex-col items-center justify-center gap-1 rounded-xl bg-blue-600 py-2.5 text-[10px] font-bold text-white hover:bg-blue-700 transition active:scale-95 cursor-pointer">
+              <i data-lucide="printer" class="h-4 w-4"></i> Print
+            </button>
+          </div>
+          
+          <button onclick="replayDetailVoice()" class="w-full flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 py-2 text-xs font-bold text-slate-700 dark:text-white hover:bg-slate-200 transition active:scale-95 cursor-pointer">
+            <i data-lucide="volume-2" class="h-4 w-4 text-blue-600"></i> Replay Speaker Alert
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= GLOBAL TOAST ALERT BANNER ================= -->
+    <div id="global-toast" class="pointer-events-none fixed bottom-24 left-1/2 z-50 flex -translate-x-1/2 transform items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-2xl opacity-0 transition-all duration-300 scale-95">
+      <i id="toast-icon" data-lucide="info" class="h-4 w-4"></i>
+      <span id="toast-message">Notification Banner</span>
+    </div>
+
+
+    <!-- ================= BOTTOM NAVIGATION MENU BAR ================= -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 pb-safe backdrop-blur-md">
+      <div class="mx-auto flex max-w-lg justify-around py-2.5">
+        
+        <!-- Navigation Button 1: Home -->
+        <button id="nav-btn-home" onclick="navigateTo('home')" class="group flex flex-col items-center gap-1 border-0 bg-transparent py-1 px-3 cursor-pointer">
+          <div class="nav-icon-container flex h-8.5 w-14 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 transition duration-200">
+            <i data-lucide="home" class="h-5 w-5"></i>
+          </div>
+          <span class="text-[9px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-wider">Dashboard</span>
+        </button>
+
+        <!-- Navigation Button 2: Reports -->
+        <button id="nav-btn-reports" onclick="navigateTo('reports')" class="group flex flex-col items-center gap-1 border-0 bg-transparent py-1 px-3 cursor-pointer">
+          <div class="nav-icon-container flex h-8.5 w-14 items-center justify-center rounded-2xl text-slate-400 dark:text-slate-500 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition duration-200">
+            <i data-lucide="bar-chart-2" class="h-5 w-5"></i>
+          </div>
+          <span class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider">Reports</span>
+        </button>
+
+        <!-- Navigation Button 3: QR Code -->
+        <button id="nav-btn-qr" onclick="navigateTo('qr')" class="group flex flex-col items-center gap-1 border-0 bg-transparent py-1 px-3 cursor-pointer">
+          <div class="nav-icon-container flex h-8.5 w-14 items-center justify-center rounded-2xl text-slate-400 dark:text-slate-500 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition duration-200">
+            <i data-lucide="qr-code" class="h-5 w-5"></i>
+          </div>
+          <span class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider">Pay QR</span>
+        </button>
+
+        <!-- Navigation Button 4: Settings -->
+        <button id="nav-btn-settings" onclick="navigateTo('settings')" class="group flex flex-col items-center gap-1 border-0 bg-transparent py-1 px-3 cursor-pointer">
+          <div class="nav-icon-container flex h-8.5 w-14 items-center justify-center rounded-2xl text-slate-400 dark:text-slate-500 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition duration-200">
+            <i data-lucide="sliders" class="h-5 w-5"></i>
+          </div>
+          <span class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider">Settings</span>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- Connect JS Application Engine -->
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
